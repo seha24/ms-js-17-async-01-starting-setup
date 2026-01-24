@@ -7,6 +7,7 @@ function trackUserHandler() {
 }
 */
 
+/* --2
 function trackUserHandler() {
   navigator.geolocation.getCurrentPosition(
     (posData) => {
@@ -17,6 +18,25 @@ function trackUserHandler() {
     },
   );
 
+  console.log('Getting postion....');
+}
+*/
+
+function trackUserHandler() {
+  navigator.geolocation.getCurrentPosition(
+    (posData) => {
+      setTimeout(() => {
+        console.log(posData);
+      }, 2000);
+    },
+    (error) => {
+      console.log(error);
+    },
+  );
+
+  setTimeout(() => {
+    console.log('timer done!');
+  }, 0); //!!  0
   console.log('Getting postion....');
 }
 
