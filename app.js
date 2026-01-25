@@ -49,11 +49,16 @@ async function trackUserHandler() {
   //   console.log(data, positionData);
   // });
 
-  // setTimer(1000).then((data) => {
-  //   console.log('Timer Done!');
-  // });
+  setTimer(1000).then((data) => {
+    console.log('Timer Done!');
+  });
 
-  // console.log('Getting postion....');
+  console.log('Getting postion....');
 }
+
+//Immediately Invoked Function Expression (IIFE),
+(async function () {
+  await setTimer(1000);
+})();
 
 button.addEventListener('click', trackUserHandler);
