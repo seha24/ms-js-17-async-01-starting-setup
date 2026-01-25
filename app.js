@@ -51,15 +51,14 @@ function trackUserHandler() {
   let positionData;
 
   getPosition()
-    .then(
-      (posData) => {
-        positionData = posData;
-        return setTimer(2000);
-      },
-      (err) => {
-        console.log(err);
-      },
-    )
+    .then((posData) => {
+      positionData = posData;
+      return setTimer(2000);
+    })
+    .catch((err) => {
+      console.log(err);
+      return ' msg from catch block';
+    })
     .then((data) => {
       console.log(data, positionData);
     });
